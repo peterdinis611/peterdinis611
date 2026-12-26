@@ -16,10 +16,10 @@
     "biome:ci": "biome ci ."
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.10",
-    "@types/node": "^24.3.0",
-    "tsx": "^4.20.5",
-    "typescript": "^5.9.2"
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=20"

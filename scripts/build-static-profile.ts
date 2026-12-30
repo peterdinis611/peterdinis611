@@ -74,38 +74,34 @@ function writeAsset(name: string, theme: Theme, svg: string): void {
 }
 
 function headerSvg(theme: Theme): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 248" role="img" aria-label="Peter Dinis, full-stack developer">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 200" role="img" aria-label="Peter Dinis, full-stack developer">
   <defs>
     <clipPath id="avatar">
-      <circle cx="108" cy="124" r="64"/>
+      <circle cx="108" cy="100" r="64"/>
     </clipPath>
     <style><![CDATA[
       .name{font-family:${FONT};font-size:40px;font-weight:600;letter-spacing:-0.035em;fill:${theme.text}}
       .role{font-family:${FONT};font-size:17px;letter-spacing:-0.015em;fill:${theme.secondary}}
       .meta{font-family:${FONT};font-size:14px;fill:${theme.tertiary}}
-      .status{font-family:${FONT};font-size:13px;font-weight:500;fill:${theme.text}}
     ]]></style>
   </defs>
-  <rect width="920" height="248" rx="18" fill="${theme.canvas}"/>
-  <rect x="12" y="12" width="896" height="224" rx="14" fill="${theme.surface}"/>
-  <circle cx="108" cy="124" r="66" fill="${theme.inset}"/>
-  <image href="${avatar}" xlink:href="${avatar}" x="44" y="60" width="128" height="128" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>
-  <text x="204" y="88" class="name">Peter Dinis</text>
-  <text x="204" y="118" class="role">Medior full-stack developer</text>
-  ${strokeIcon('pin', 204, 132, 16, theme.tertiary)}
-  <text x="224" y="145" class="meta">Prague</text>
-  ${strokeIcon('code', 292, 132, 16, theme.tertiary)}
-  <text x="312" y="145" class="meta">TypeScript, React, Node.js</text>
-  <rect x="204" y="164" width="228" height="32" rx="16" fill="${theme.inset}"/>
-  ${strokeIcon('check', 214, 170, 20, theme.accent)}
-  <text x="240" y="185" class="status">Selective availability</text>
+  <rect width="920" height="200" rx="18" fill="${theme.canvas}"/>
+  <rect x="12" y="12" width="896" height="176" rx="14" fill="${theme.surface}"/>
+  <circle cx="108" cy="100" r="66" fill="${theme.inset}"/>
+  <image href="${avatar}" xlink:href="${avatar}" x="44" y="36" width="128" height="128" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>
+  <text x="204" y="78" class="name">Peter Dinis</text>
+  <text x="204" y="108" class="role">Medior full-stack developer</text>
+  ${strokeIcon('pin', 204, 122, 16, theme.tertiary)}
+  <text x="224" y="135" class="meta">Prague</text>
+  ${strokeIcon('code', 292, 122, 16, theme.tertiary)}
+  <text x="312" y="135" class="meta">TypeScript, React, Node.js</text>
 </svg>`
 }
 
 function aboutCard(
   theme: Theme,
   x: number,
-  icon: 'pin' | 'briefcase' | 'check',
+  icon: 'pin' | 'briefcase',
   label: string,
   value: string,
   width: number,
@@ -156,9 +152,8 @@ function aboutSvg(theme: Theme): string {
   <text x="36" y="86" class="title">I turn unclear requirements into reliable products.</text>
   <text x="36" y="114" class="body">Full-stack work across design systems, React applications, and Node services.</text>
 
-  ${aboutCard(theme, 36, 'pin', 'Location', 'Prague, Czech Republic', 268)}
-  ${aboutCard(theme, 316, 'briefcase', 'Currently', 'IBA.CZ  ·  R&amp;D', 268)}
-  ${aboutCard(theme, 596, 'check', 'Availability', 'Open to the right roles', 288)}
+  ${aboutCard(theme, 36, 'pin', 'Location', 'Prague, Czech Republic', 418)}
+  ${aboutCard(theme, 466, 'briefcase', 'Currently', 'IBA.CZ  ·  R&amp;D', 418)}
 
   <text x="36" y="248" class="label">Typical flow</text>
   ${flowChip(theme, 36, 108, 'i-figma', 'Figma')}
@@ -262,8 +257,8 @@ function contactIntroSvg(theme: Theme): string {
   <rect width="920" height="132" rx="18" fill="${theme.canvas}"/>
   <rect x="12" y="12" width="896" height="108" rx="14" fill="${theme.surface}"/>
   <text x="36" y="46" class="kicker">Contact</text>
-  <text x="36" y="82" class="title">Open to a strong full-stack role.</text>
-  <text x="36" y="108" class="body">Selective availability. Portfolio, email, and LinkedIn each open directly.</text>
+  <text x="36" y="82" class="title">Get in touch.</text>
+  <text x="36" y="108" class="body">Portfolio, email, and LinkedIn each open directly.</text>
 </svg>`
 }
 

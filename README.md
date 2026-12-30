@@ -1,54 +1,47 @@
 <p align="center">
-  <img src="./assets/header.svg" width="100%" alt="Peter Dinis - squad card" />
-</p>
-
----
-
-## Scouting report
-
-<p align="center">
-  <img src="./assets/about.svg" width="100%" alt="Scouting report" />
-</p>
-
----
-
-## Formation
-
-<p align="center">
-  <img src="./assets/tech.svg" width="100%" alt="Formation squad" />
-</p>
-
----
-
-## Tactical board
-
-<p align="center">
-  <img src="./assets/tuning-panel.svg" width="100%" alt="Tactical board" />
-</p>
-
----
-
-## Match kernel
-
-<p align="center">
-  <img src="./assets/contrib-graph.svg" width="100%" alt="Isometric match kernel compiled from GitHub commits" />
-</p>
-
----
-
-## Press office
-
-<p align="center">
-  <a href="https://portfolio-dinis-sigma.vercel.app">
-    <img src="./assets/contact.svg" width="100%" alt="Press office" />
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
+    <img src="./assets/header.svg" width="100%" alt="Peter Dinis, full-stack developer" />
+  </picture>
 </p>
 
 <p align="center">
-  <a href="mailto:peterdinis611@gmail.com">
-    <img src="https://img.shields.io/badge/Email-070908?style=for-the-badge&logo=gmail&logoColor=c6ff3d" alt="Email peterdinis611@gmail.com" />
-  </a>
-  <a href="https://www.linkedin.com/in/peter-dinis-58520b214/">
-    <img src="https://img.shields.io/badge/LinkedIn-070908?style=for-the-badge&logo=linkedin&logoColor=4c8bff" alt="LinkedIn Peter Dinis" />
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg">
+    <img src="./assets/about.svg" width="100%" alt="About Peter Dinis" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-dark.svg">
+    <img src="./assets/tech.svg" width="100%" alt="Technology stack" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tuning-panel-dark.svg">
+    <img src="./assets/tuning-panel.svg" width="100%" alt="Recent GitHub activity" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contrib-graph-dark.svg">
+    <img src="./assets/contrib-graph.svg" width="100%" alt="GitHub contribution calendar" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contact-dark.svg">
+    <img src="./assets/contact.svg" width="100%" alt="Contact Peter Dinis" />
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://portfolio-dinis-sigma.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-portfolio-dark.svg"><img src="./assets/contact-portfolio.svg" width="32%" alt="Open portfolio" /></picture></a>
+  <a href="mailto:peterdinis611@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-email-dark.svg"><img src="./assets/contact-email.svg" width="32%" alt="Email peterdinis611@gmail.com" /></picture></a>
+  <a href="https://www.linkedin.com/in/peter-dinis-58520b214/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-linkedin-dark.svg"><img src="./assets/contact-linkedin.svg" width="32%" alt="LinkedIn Peter Dinis" /></picture></a>
 </p>

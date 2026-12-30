@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" role="img" aria-label="Activity summary: High activity">
+  <defs>
+    <style>
+      <![CDATA[
+        .kicker{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:-0.01em;fill:#0a84ff}
+        .pace{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.03em;fill:#f5f5f7}
+        .label{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;fill:#98989d}
+        .mega{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:44px;font-weight:600;letter-spacing:-0.04em;fill:#f5f5f7}
+        .metric{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.03em;fill:#f5f5f7}
+        .unit{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;fill:#98989d}
+        .index{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;fill:#0a84ff}
+        .focus{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;letter-spacing:-0.01em;fill:#f5f5f7}
+      ]]>
+    </style>
+  </defs>
+  <rect width="920" height="290" rx="18" fill="#000000"/>
+  <rect x="12" y="12" width="896" height="266" rx="14" fill="#1c1c1e"/>
+
+  <svg x="36" y="34" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c3.6 0 6-2.4 6-5.7 0-3.5-2.6-5.4-3.4-8.3-.2 2.4-1.6 3.6-2.8 4.3C11 8.4 10.2 6.6 10 5c-2.4 2.2-4 4.8-4 8.2C6 16.8 8.5 20 12 20z"/></svg>
+  <text x="58" y="48" class="kicker">Activity</text>
+  <text x="36" y="84" class="pace">High activity</text>
+
+  <text x="36" y="148" class="mega">2,045</text>
+  <text x="36" y="172" class="label">Contributions in the last year</text>
+
+  <svg x="36" y="190" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#98989d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M8 3.8v3.4M16 3.8v3.4M4 10h16"/></svg>
+  <text x="54" y="202" class="label">Recent intensity</text>
+  <text x="316" y="202" class="label" text-anchor="end">100%</text>
+  <rect x="36" y="214" width="280" height="6" rx="3" fill="#2c2c2e"/>
+  <rect x="36" y="214" width="280" height="6" rx="3" fill="#0a84ff"/>
+
+  <text x="36" y="252" class="metric">19</text>
+  <text x="68" y="252" class="unit">active days, last 28</text>
+  <svg x="206" y="238" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg>
+  <text x="226" y="252" class="metric">12</text>
+  <text x="254" y="252" class="unit">day streak</text>
+
+  <line x1="352" y1="36" x2="352" y2="254" stroke="#38383a" stroke-width="1"/>
+
+  <svg x="392" y="34" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a84ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 8 4.2-8 4.2-8-4.2L12 4z"/><path d="m4 12.2 8 4.2 8-4.2"/><path d="m4 16.2 8 4.2 8-4.2"/></svg>
+  <text x="414" y="48" class="kicker">Current focus</text>
+  <g>
+    <text x="392" y="92" class="index">01</text>
+    <text x="432" y="92" class="focus">Strong commit cadence across the month</text>
+    <line x1="432" y1="108" x2="884" y2="108" stroke="#38383a" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="392" y="136" class="index">02</text>
+    <text x="432" y="136" class="focus">Refactors that keep behavior intact</text>
+    <line x1="432" y1="152" x2="884" y2="152" stroke="#38383a" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="392" y="180" class="index">03</text>
+    <text x="432" y="180" class="focus">Features taken from sketch through release</text>
+    <line x1="432" y1="196" x2="884" y2="196" stroke="#38383a" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="392" y="224" class="index">04</text>
+    <text x="432" y="224" class="focus">Pairing when it unblocks faster than async</text>
+    <line x1="432" y1="240" x2="884" y2="240" stroke="#38383a" stroke-width="1"/>
+  </g>
+</svg>

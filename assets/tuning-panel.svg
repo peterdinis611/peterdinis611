@@ -1,80 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" role="img" aria-label="Tactical board HIGH PRESS">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" role="img" aria-label="Activity summary: High activity">
   <defs>
-    <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="14" r="0.6" fill="#c6ff3d" opacity="0.05"/>
-      <circle cx="41" cy="63" r="0.5" fill="#4c8bff" opacity="0.06"/>
-      <circle cx="97" cy="28" r="0.7" fill="#ffffff" opacity="0.03"/>
-    </pattern>
     <style>
       <![CDATA[
-        .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;fill:#c6ff3d}
-        .pace{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:30px;font-weight:700;letter-spacing:-.04em;fill:#e8eee4}
-        .label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.18em;fill:#7a8878}
-        .mega{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:44px;font-weight:700;letter-spacing:-.05em;fill:#e8eee4}
-        .metric{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:18px;font-weight:700;letter-spacing:-.03em;fill:#e8eee4}
-        .unit{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;fill:#7a8878}
-        .pct{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.08em;fill:#c6ff3d}
-        .idx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;fill:#c6ff3d}
-        .focus{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;fill:#e8eee4}
-        .live{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.22em;fill:#4c8bff}
-        .blink{animation:blink 1.6s ease-in-out infinite}
-        .bar{animation:glow 1.8s ease-in-out infinite}
-        @keyframes glow{0%,100%{opacity:1}50%{opacity:.65}}
-        @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+        .kicker{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:-0.01em;fill:#0071e3}
+        .pace{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:28px;font-weight:600;letter-spacing:-0.03em;fill:#1d1d1f}
+        .label{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;fill:#6e6e73}
+        .mega{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:44px;font-weight:600;letter-spacing:-0.04em;fill:#1d1d1f}
+        .metric{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.03em;fill:#1d1d1f}
+        .unit{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;fill:#6e6e73}
+        .index{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;fill:#0071e3}
+        .focus{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;letter-spacing:-0.01em;fill:#1d1d1f}
       ]]>
     </style>
   </defs>
-  <rect width="920" height="290" fill="#070908"/>
-  <rect width="920" height="290" fill="url(#grain)"/>
-  <rect x="1" y="1" width="918" height="288" fill="none" stroke="#1c241c" stroke-width="2"/>
-  <path d="M16 16 H44 V20 H20 V44 H16 Z" fill="#c6ff3d" opacity="0.55"/>
-  <path d="M904 16 H876 V20 H900 V44 H904 Z" fill="#4c8bff" opacity="0.55"/>
+  <rect width="920" height="290" rx="18" fill="#f5f5f7"/>
+  <rect x="12" y="12" width="896" height="266" rx="14" fill="#ffffff"/>
 
-  <text x="44" y="46" class="eyebrow">TACTICAL BOARD</text>
-  <circle class="blink" cx="214" cy="42" r="4" fill="#c6ff3d"/>
-  <text x="226" y="46" class="live">LIVE  //  4-3-3</text>
-  <text x="44" y="84" class="pace">HIGH PRESS</text>
+  <svg x="36" y="34" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c3.6 0 6-2.4 6-5.7 0-3.5-2.6-5.4-3.4-8.3-.2 2.4-1.6 3.6-2.8 4.3C11 8.4 10.2 6.6 10 5c-2.4 2.2-4 4.8-4 8.2C6 16.8 8.5 20 12 20z"/></svg>
+  <text x="58" y="48" class="kicker">Activity</text>
+  <text x="36" y="84" class="pace">High activity</text>
 
-  <text x="44" y="148" class="mega">1986</text>
-  <text x="44" y="170" class="label">GOALS / 12 MONTHS</text>
+  <text x="36" y="148" class="mega">2,045</text>
+  <text x="36" y="172" class="label">Contributions in the last year</text>
 
-  <text x="44" y="200" class="label">PRESS</text>
-  <text x="324" y="200" class="pct" text-anchor="end">88%</text>
-  <rect x="44" y="208" width="280" height="6" fill="#101411"/>
-  <rect class="bar" x="44" y="208" width="246" height="6" fill="#c6ff3d"/>
+  <svg x="36" y="190" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6e6e73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M8 3.8v3.4M16 3.8v3.4M4 10h16"/></svg>
+  <text x="54" y="202" class="label">Recent intensity</text>
+  <text x="316" y="202" class="label" text-anchor="end">100%</text>
+  <rect x="36" y="214" width="280" height="6" rx="3" fill="#e8e8ed"/>
+  <rect x="36" y="214" width="280" height="6" rx="3" fill="#0071e3"/>
 
-  <line x1="44" y1="230" x2="324" y2="230" stroke="#1c241c" stroke-width="1"/>
-  <text x="44" y="256" class="metric">16</text>
-  <text x="78" y="256" class="unit">apps / 28d</text>
-  <line x1="188" y1="244" x2="188" y2="260" stroke="#1c241c" stroke-width="1"/>
-  <text x="204" y="256" class="metric">8</text>
-  <text x="236" y="256" class="unit">unbeaten</text>
+  <text x="36" y="252" class="metric">19</text>
+  <text x="68" y="252" class="unit">active days, last 28</text>
+  <svg x="206" y="238" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg>
+  <text x="226" y="252" class="metric">12</text>
+  <text x="254" y="252" class="unit">day streak</text>
 
-  <line x1="352" y1="36" x2="352" y2="254" stroke="#1c241c" stroke-width="1"/>
+  <line x1="352" y1="36" x2="352" y2="254" stroke="#d2d2d7" stroke-width="1"/>
 
-  <text x="372" y="46" class="eyebrow">GAME PLAN</text>
+  <svg x="392" y="34" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 8 4.2-8 4.2-8-4.2L12 4z"/><path d="m4 12.2 8 4.2 8-4.2"/><path d="m4 16.2 8 4.2 8-4.2"/></svg>
+  <text x="414" y="48" class="kicker">Current focus</text>
   <g>
-    <text x="372" y="86" class="idx">01</text>
-    <rect x="408" y="74" width="2" height="18" fill="#c6ff3d"/>
-    <text x="428" y="86" class="focus">high commit velocity this month</text>
-    <line x1="428" y1="100" x2="884" y2="100" stroke="#1c241c" stroke-width="1"/>
+    <text x="392" y="92" class="index">01</text>
+    <text x="432" y="92" class="focus">Strong commit cadence across the month</text>
+    <line x1="432" y1="108" x2="884" y2="108" stroke="#d2d2d7" stroke-width="1"/>
   </g>
   <g>
-    <text x="372" y="130" class="idx">02</text>
-    <rect x="408" y="118" width="2" height="18" fill="#c6ff3d"/>
-    <text x="428" y="130" class="focus">refactors that stay onside</text>
-    <line x1="428" y1="144" x2="884" y2="144" stroke="#1c241c" stroke-width="1"/>
+    <text x="392" y="136" class="index">02</text>
+    <text x="432" y="136" class="focus">Refactors that keep behavior intact</text>
+    <line x1="432" y1="152" x2="884" y2="152" stroke="#d2d2d7" stroke-width="1"/>
   </g>
   <g>
-    <text x="372" y="174" class="idx">03</text>
-    <rect x="408" y="162" width="2" height="18" fill="#c6ff3d"/>
-    <text x="428" y="174" class="focus">features from sketch to the box</text>
-    <line x1="428" y1="188" x2="884" y2="188" stroke="#1c241c" stroke-width="1"/>
+    <text x="392" y="180" class="index">03</text>
+    <text x="432" y="180" class="focus">Features taken from sketch through release</text>
+    <line x1="432" y1="196" x2="884" y2="196" stroke="#d2d2d7" stroke-width="1"/>
   </g>
   <g>
-    <text x="372" y="218" class="idx">04</text>
-    <rect x="408" y="206" width="2" height="18" fill="#c6ff3d"/>
-    <text x="428" y="218" class="focus">overlap when pairing beats async</text>
-    <line x1="428" y1="232" x2="884" y2="232" stroke="#1c241c" stroke-width="1"/>
+    <text x="392" y="224" class="index">04</text>
+    <text x="432" y="224" class="focus">Pairing when it unblocks faster than async</text>
+    <line x1="432" y1="240" x2="884" y2="240" stroke="#d2d2d7" stroke-width="1"/>
   </g>
 </svg>

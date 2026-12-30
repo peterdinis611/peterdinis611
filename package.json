@@ -6,6 +6,7 @@
   "description": "GitHub profile README for peterdinis611",
   "scripts": {
     "generate": "tsx scripts/generate-contrib-invaders.ts",
+    "profile": "tsx scripts/build-static-profile.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",

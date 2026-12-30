@@ -64,6 +64,7 @@ function pickSymbols(ids: string[]): string {
 }
 
 const flowSymbols = pickSymbols(['i-figma', 'i-next', 'i-nestjs', 'i-postgres'])
+const headerSymbols = pickSymbols(['i-ts', 'i-react', 'i-node'])
 
 function suffix(theme: Theme): string {
   return theme.id === 'dark' ? '-dark' : ''
@@ -74,27 +75,33 @@ function writeAsset(name: string, theme: Theme, svg: string): void {
 }
 
 function headerSvg(theme: Theme): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 200" role="img" aria-label="Peter Dinis, full-stack developer">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 220" role="img" aria-label="Peter Dinis, full-stack developer">
   <defs>
     <clipPath id="avatar">
-      <circle cx="108" cy="100" r="64"/>
+      <circle cx="112" cy="110" r="68"/>
     </clipPath>
     <style><![CDATA[
-      .name{font-family:${FONT};font-size:40px;font-weight:600;letter-spacing:-0.035em;fill:${theme.text}}
-      .role{font-family:${FONT};font-size:17px;letter-spacing:-0.015em;fill:${theme.secondary}}
-      .meta{font-family:${FONT};font-size:14px;fill:${theme.tertiary}}
+      .name{font-family:${FONT};font-size:42px;font-weight:600;letter-spacing:-0.035em;fill:${theme.text}}
+      .role{font-family:${FONT};font-size:20px;letter-spacing:-0.015em;fill:${theme.secondary}}
+      .meta{font-family:${FONT};font-size:16px;fill:${theme.tertiary}}
     ]]></style>
+    ${headerSymbols}
   </defs>
-  <rect width="920" height="200" rx="18" fill="${theme.canvas}"/>
-  <rect x="12" y="12" width="896" height="176" rx="14" fill="${theme.surface}"/>
-  <circle cx="108" cy="100" r="66" fill="${theme.inset}"/>
-  <image href="${avatar}" xlink:href="${avatar}" x="44" y="36" width="128" height="128" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>
-  <text x="204" y="78" class="name">Peter Dinis</text>
-  <text x="204" y="108" class="role">Medior full-stack developer</text>
-  ${strokeIcon('pin', 204, 122, 16, theme.tertiary)}
-  <text x="224" y="135" class="meta">Prague</text>
-  ${strokeIcon('code', 292, 122, 16, theme.tertiary)}
-  <text x="312" y="135" class="meta">TypeScript, React, Node.js</text>
+  <rect width="920" height="220" rx="18" fill="${theme.canvas}"/>
+  <rect x="12" y="12" width="896" height="196" rx="14" fill="${theme.surface}"/>
+  <circle cx="112" cy="110" r="70" fill="${theme.inset}"/>
+  <image href="${avatar}" xlink:href="${avatar}" x="44" y="42" width="136" height="136" clip-path="url(#avatar)" preserveAspectRatio="xMidYMid slice"/>
+  <text x="212" y="84" class="name">Peter Dinis</text>
+  ${strokeIcon('briefcase', 212, 100, 22, theme.tertiary)}
+  <text x="242" y="117" class="role">Medior full-stack developer</text>
+  ${strokeIcon('pin', 212, 138, 22, theme.tertiary)}
+  <text x="242" y="155" class="meta">Prague</text>
+  <use href="#i-ts" xlink:href="#i-ts" x="322" y="138" width="22" height="22" fill="#3178C6"/>
+  <text x="352" y="155" class="meta">TypeScript</text>
+  <use href="#i-react" xlink:href="#i-react" x="456" y="138" width="22" height="22" fill="#149ECA"/>
+  <text x="486" y="155" class="meta">React</text>
+  <use href="#i-node" xlink:href="#i-node" x="554" y="138" width="22" height="22" fill="#339933"/>
+  <text x="584" y="155" class="meta">Node.js</text>
 </svg>`
 }
 

@@ -21,7 +21,7 @@
   <text x="58" y="48" class="kicker">Activity</text>
   <text x="36" y="82" class="pace">High activity</text>
 
-  <text x="36" y="132" class="mega">2,134</text>
+  <text x="36" y="132" class="mega">2,136</text>
   <text x="36" y="152" class="label">Contributions in the last year</text>
 
   <text x="36" y="182" class="label">Strongest month</text>
@@ -74,6 +74,6 @@
   <text x="392" y="292" class="metric">21</text>
   <text x="424" y="292" class="unit">active days, last 28</text>
   <svg x="548" y="278" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/></svg>
-  <text x="570" y="292" class="metric">15</text>
+  <text x="570" y="292" class="metric">16</text>
   <text x="598" y="292" class="unit">day streak</text>
 </svg>

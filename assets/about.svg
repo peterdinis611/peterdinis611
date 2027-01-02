@@ -17,14 +17,18 @@
   <text x="36" y="86" class="title">I turn unclear requirements into reliable products.</text>
   <text x="36" y="114" class="body">Full-stack work across design systems, React applications, and Node services.</text>
 
-  <rect x="36" y="140" width="418" height="78" rx="12" fill="#f5f5f7"/>
+  <rect x="36" y="140" width="268" height="78" rx="12" fill="#f5f5f7"/>
   <svg x="52" y="154" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
   <text x="74" y="167" class="label">Location</text>
   <text x="52" y="196" class="value">Prague, Czech Republic</text>
-  <rect x="466" y="140" width="418" height="78" rx="12" fill="#f5f5f7"/>
-  <svg x="482" y="154" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M8 8V6.8A1.8 1.8 0 0 1 9.8 5h4.4A1.8 1.8 0 0 1 16 6.8V8"/><path d="M3.5 13h17"/></svg>
-  <text x="504" y="167" class="label">Currently</text>
-  <text x="482" y="196" class="value">IBA.CZ  ·  R&amp;D</text>
+  <rect x="316" y="140" width="268" height="78" rx="12" fill="#f5f5f7"/>
+  <svg x="332" y="154" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M8 8V6.8A1.8 1.8 0 0 1 9.8 5h4.4A1.8 1.8 0 0 1 16 6.8V8"/><path d="M3.5 13h17"/></svg>
+  <text x="354" y="167" class="label">Currently</text>
+  <text x="332" y="196" class="value">IBA.CZ  ·  R&amp;D</text>
+  <rect x="596" y="140" width="288" height="78" rx="12" fill="#f5f5f7"/>
+  <svg x="612" y="154" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14a2 2 0 0 1 2 2v6.2a2 2 0 0 1-2 2H10l-4.2 3.1V16.7H5a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2z"/></svg>
+  <text x="634" y="167" class="label">Languages</text>
+  <text x="612" y="196" class="value">SK  ·  EN B2  ·  CZ</text>
 
   <text x="36" y="248" class="label">Typical flow</text>
   <rect x="36" y="262" width="108" height="36" rx="10" fill="#ffffff" stroke="#d2d2d7"/>

@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { linkedinIcon, strokeIcon } from './profile-icons.js'
+import { githubIcon, linkedinIcon, strokeIcon } from './profile-icons.js'
 
 type Theme = {
   id: 'light' | 'dark'
@@ -108,7 +108,7 @@ function headerSvg(theme: Theme): string {
 function aboutCard(
   theme: Theme,
   x: number,
-  icon: 'pin' | 'briefcase',
+  icon: 'pin' | 'briefcase' | 'chat',
   label: string,
   value: string,
   width: number,
@@ -159,8 +159,9 @@ function aboutSvg(theme: Theme): string {
   <text x="36" y="86" class="title">I turn unclear requirements into reliable products.</text>
   <text x="36" y="114" class="body">Full-stack work across design systems, React applications, and Node services.</text>
 
-  ${aboutCard(theme, 36, 'pin', 'Location', 'Prague, Czech Republic', 418)}
-  ${aboutCard(theme, 466, 'briefcase', 'Currently', 'IBA.CZ  ·  R&amp;D', 418)}
+  ${aboutCard(theme, 36, 'pin', 'Location', 'Prague, Czech Republic', 268)}
+  ${aboutCard(theme, 316, 'briefcase', 'Currently', 'IBA.CZ  ·  R&amp;D', 268)}
+  ${aboutCard(theme, 596, 'chat', 'Languages', 'SK  ·  EN B2  ·  CZ', 288)}
 
   <text x="36" y="248" class="label">Typical flow</text>
   ${flowChip(theme, 36, 108, 'i-figma', 'Figma')}
@@ -265,25 +266,25 @@ function contactIntroSvg(theme: Theme): string {
   <rect x="12" y="12" width="896" height="108" rx="14" fill="${theme.surface}"/>
   <text x="36" y="46" class="kicker">Contact</text>
   <text x="36" y="82" class="title">Get in touch.</text>
-  <text x="36" y="108" class="body">Portfolio, email, and LinkedIn each open directly.</text>
+  <text x="36" y="108" class="body">Portfolio, GitHub, email, and LinkedIn each open directly.</text>
 </svg>`
 }
 
 function actionCard(theme: Theme, label: string, value: string, icon: string): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 108" role="img" aria-label="${label}: ${value}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 108" role="img" aria-label="${label}: ${value}">
   <defs>
     <style><![CDATA[
       .label{font-family:${FONT};font-size:12px;fill:${theme.tertiary}}
-      .value{font-family:${FONT};font-size:15px;letter-spacing:-0.015em;fill:${theme.accent}}
+      .value{font-family:${FONT};font-size:16px;letter-spacing:-0.015em;fill:${theme.accent}}
     ]]></style>
   </defs>
-  <rect width="296" height="108" rx="16" fill="${theme.canvas}"/>
-  <rect x="6" y="6" width="284" height="96" rx="12" fill="${theme.surface}"/>
+  <rect width="448" height="108" rx="16" fill="${theme.canvas}"/>
+  <rect x="6" y="6" width="436" height="96" rx="12" fill="${theme.surface}"/>
   <rect x="20" y="22" width="36" height="36" rx="10" fill="${theme.inset}"/>
   ${icon}
   <text x="68" y="42" class="label">${label}</text>
-  <text x="68" y="64" class="value">${value}</text>
-  <path d="M268 48.5 276 54l-8 5.5" fill="none" stroke="${theme.tertiary}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="68" y="66" class="value">${value}</text>
+  <path d="M416 48.5 424 54l-8 5.5" fill="none" stroke="${theme.tertiary}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`
 }
 
@@ -305,6 +306,10 @@ function contactEmailSvg(theme: Theme): string {
   )
 }
 
+function contactGithubSvg(theme: Theme): string {
+  return actionCard(theme, 'GitHub', 'peterdinis611', githubIcon(28, 30, 20, theme.accent))
+}
+
 function contactLinkedinSvg(theme: Theme): string {
   return actionCard(theme, 'LinkedIn', 'peter-dinis', linkedinIcon(28, 30, 20, theme.accent))
 }
@@ -315,6 +320,7 @@ for (const theme of [LIGHT, DARK]) {
   writeAsset('tech', theme, techSvg(theme))
   writeAsset('contact', theme, contactIntroSvg(theme))
   writeAsset('contact-portfolio', theme, contactPortfolioSvg(theme))
+  writeAsset('contact-github', theme, contactGithubSvg(theme))
   writeAsset('contact-email', theme, contactEmailSvg(theme))
   writeAsset('contact-linkedin', theme, contactLinkedinSvg(theme))
 }

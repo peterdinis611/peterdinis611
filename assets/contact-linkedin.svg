@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 108" role="img" aria-label="LinkedIn: peter-dinis">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 108" role="img" aria-label="LinkedIn: peter-dinis">
   <defs>
     <style><![CDATA[
       .label{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;fill:#86868b}
-      .value{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;letter-spacing:-0.015em;fill:#0071e3}
+      .value{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;letter-spacing:-0.015em;fill:#0071e3}
     ]]></style>
   </defs>
-  <rect width="296" height="108" rx="16" fill="#f5f5f7"/>
-  <rect x="6" y="6" width="284" height="96" rx="12" fill="#ffffff"/>
+  <rect width="448" height="108" rx="16" fill="#f5f5f7"/>
+  <rect x="6" y="6" width="436" height="96" rx="12" fill="#ffffff"/>
   <rect x="20" y="22" width="36" height="36" rx="10" fill="#f5f5f7"/>
   <svg x="28" y="30" width="20" height="20" viewBox="0 0 24 24" fill="#0071e3"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
   <text x="68" y="42" class="label">LinkedIn</text>
-  <text x="68" y="64" class="value">peter-dinis</text>
-  <path d="M268 48.5 276 54l-8 5.5" fill="none" stroke="#86868b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="68" y="66" class="value">peter-dinis</text>
+  <path d="M416 48.5 424 54l-8 5.5" fill="none" stroke="#86868b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

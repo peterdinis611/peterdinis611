@@ -41,7 +41,11 @@
 </p>
 
 <p align="center">
-  <a href="https://portfolio-dinis-sigma.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-portfolio-dark.svg"><img src="./assets/contact-portfolio.svg" width="32%" alt="Open portfolio" /></picture></a>
-  <a href="mailto:peterdinis611@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-email-dark.svg"><img src="./assets/contact-email.svg" width="32%" alt="Email peterdinis611@gmail.com" /></picture></a>
-  <a href="https://www.linkedin.com/in/peter-dinis-58520b214/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-linkedin-dark.svg"><img src="./assets/contact-linkedin.svg" width="32%" alt="LinkedIn Peter Dinis" /></picture></a>
+  <a href="https://portfolio-dinis-sigma.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-portfolio-dark.svg"><img src="./assets/contact-portfolio.svg" width="48%" alt="Open portfolio" /></picture></a>
+  <a href="https://github.com/peterdinis611"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-github-dark.svg"><img src="./assets/contact-github.svg" width="48%" alt="GitHub peterdinis611" /></picture></a>
+</p>
+
+<p align="center">
+  <a href="mailto:peterdinis611@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-email-dark.svg"><img src="./assets/contact-email.svg" width="48%" alt="Email peterdinis611@gmail.com" /></picture></a>
+  <a href="https://www.linkedin.com/in/peter-dinis-58520b214/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-linkedin-dark.svg"><img src="./assets/contact-linkedin.svg" width="48%" alt="LinkedIn Peter Dinis" /></picture></a>
 </p>

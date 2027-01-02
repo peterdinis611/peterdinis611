@@ -134,68 +134,39 @@ for (let offset = 0; offset < 400; offset += 1) {
   else break
 }
 
-function getPace(
-  recentDays: number,
-  recentLevelSum: number,
-): { id: PaceId; label: string; lines: [string, string, string, string] } {
-  if (recentDays === 0) {
-    return {
-      id: 'quiet',
-      label: 'Quiet period',
-      lines: [
-        'Keeping tools and services in good shape',
-        'Small fixes between larger pieces of work',
-        'Reading, reviewing, and tightening details',
-        'Ready to pick up the next focused build',
-      ],
-    }
-  }
-  if (recentDays <= 6 || recentLevelSum <= 8) {
-    return {
-      id: 'steady',
-      label: 'Steady',
-      lines: [
-        'Product interfaces that feel considered',
-        'Regular commits on tightly scoped work',
-        'APIs that stay predictable in production',
-        'Clear collaboration over extra process',
-      ],
-    }
-  }
-  if (recentDays <= 14 || recentLevelSum <= 24) {
-    return {
-      id: 'focused',
-      label: 'Focused',
-      lines: [
-        'Shipping in small, reviewable slices',
-        'Product interfaces that feel considered',
-        'APIs that stay predictable in production',
-        'React Native when a native surface is needed',
-      ],
-    }
-  }
-  if (recentDays <= 22 || recentLevelSum <= 40) {
-    return {
-      id: 'busy',
-      label: 'High activity',
-      lines: [
-        'Strong commit cadence across the month',
-        'Refactors that keep behavior intact',
-        'Features taken from sketch through release',
-        'Pairing when it unblocks faster than async',
-      ],
-    }
-  }
-  return {
-    id: 'peak',
-    label: 'Peak',
-    lines: [
-      'Several repositories moving in parallel',
-      'Deeper refactors under a real deadline',
-      'Features shipped from interface to data',
-      'Tests in place before the release',
-    ],
-  }
+const CURRENT_FOCUS: [string, string, string, string] = [
+  'Four React/Next.js apps at IBA Group',
+  'Certificates, BIM, maps, company portal',
+  'Pulse API Client, Boom Scope, SPST Knižnica',
+  'Notes on React performance and mentoring',
+]
+
+const WEEKDAYS = [
+  { label: 'Mon', dow: 1 },
+  { label: 'Tue', dow: 2 },
+  { label: 'Wed', dow: 3 },
+  { label: 'Thu', dow: 4 },
+  { label: 'Fri', dow: 5 },
+  { label: 'Sat', dow: 6 },
+  { label: 'Sun', dow: 0 },
+] as const
+
+function getPace(recentDays: number, recentLevelSum: number): { id: PaceId; label: string } {
+  if (recentDays === 0) return { id: 'quiet', label: 'Quiet period' }
+  if (recentDays <= 6 || recentLevelSum <= 8) return { id: 'steady', label: 'Steady' }
+  if (recentDays <= 14 || recentLevelSum <= 24) return { id: 'focused', label: 'Focused' }
+  if (recentDays <= 22 || recentLevelSum <= 40) return { id: 'busy', label: 'High activity' }
+  return { id: 'peak', label: 'Peak' }
+}
+
+function formatDay(date: string): string {
+  const value = new Date(`${date}T00:00:00`)
+  return `${value.getDate()} ${MONTHS[value.getMonth()]}`
+}
+
+function formatMonth(key: string): string {
+  const [year, month] = key.split('-')
+  return `${MONTHS[Number(month) - 1]} ${year}`
 }
 
 function escapeXml(value: string): string {
@@ -212,6 +183,27 @@ function formatCount(value: number): string {
 
 const pace = getPace(recentFilled.length, recentIntensity)
 const commitValue = totalContributions ?? intensityScore
+
+const monthScores = new Map<string, number>()
+for (const cell of filled) {
+  const key = cell.date.slice(0, 7)
+  monthScores.set(key, (monthScores.get(key) ?? 0) + cell.level)
+}
+const strongestMonth = [...monthScores.entries()].sort(
+  (a, b) => b[1] - a[1] || b[0].localeCompare(a[0]),
+)[0]
+if (!strongestMonth) throw new Error('No monthly contribution totals found')
+const strongestMonthKey = strongestMonth[0]
+
+const bestDay = [...filled].sort((a, b) => b.level - a.level || b.date.localeCompare(a.date))[0]
+if (!bestDay) throw new Error('No best contribution day found')
+const bestDayDate = bestDay.date
+
+const weekdayScores = [0, 0, 0, 0, 0, 0, 0]
+for (const cell of filled) {
+  weekdayScores[cell.dow] = (weekdayScores[cell.dow] ?? 0) + cell.level
+}
+const weekdayMax = Math.max(...weekdayScores, 1)
 const minWeek = Math.min(...cells.map((c) => c.week))
 const maxWeek = Math.max(...cells.map((c) => c.week))
 const weekCount = maxWeek - minWeek + 1
@@ -308,61 +300,71 @@ function calendarSvg(theme: Theme): string {
 }
 
 function activitySvg(theme: Theme): string {
-  const intensityPct = Math.max(8, Math.min(100, Math.round((recentIntensity / 40) * 100)))
-  const barWidth = Math.round(280 * (intensityPct / 100))
-  const focusItems = pace.lines
-    .map((line, index) => {
-      const y = 92 + index * 44
-      return `<g>
+  const focusItems = CURRENT_FOCUS.map((line, index) => {
+    const y = 92 + index * 44
+    return `<g>
     <text x="392" y="${y}" class="index">${String(index + 1).padStart(2, '0')}</text>
     <text x="432" y="${y}" class="focus">${escapeXml(line)}</text>
     <line x1="432" y1="${y + 16}" x2="884" y2="${y + 16}" stroke="${theme.hairline}" stroke-width="1"/>
   </g>`
-    })
-    .join('\n  ')
+  }).join('\n  ')
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" role="img" aria-label="Activity summary: ${pace.label}">
+  const weekdayBars = WEEKDAYS.map(({ label, dow }, index) => {
+    const x = 36 + index * 42
+    const score = weekdayScores[dow] ?? 0
+    const height = Math.max(6, Math.round((score / weekdayMax) * 52))
+    const y = 292 - height
+    const radius = height < 16 ? 3 : 5
+    return `<rect x="${x}" y="${y}" width="22" height="${height}" rx="${radius}" fill="${score === weekdayMax ? theme.accent : theme.levels[2]}"/>
+  <text x="${x + 11}" y="310" class="dow" text-anchor="middle">${label}</text>`
+  }).join('\n  ')
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 336" role="img" aria-label="Activity summary: ${pace.label}">
   <defs>
     <style>
       <![CDATA[
         .kicker{font-family:${FONT};font-size:13px;font-weight:600;letter-spacing:-0.01em;fill:${theme.accent}}
         .pace{font-family:${FONT};font-size:28px;font-weight:600;letter-spacing:-0.03em;fill:${theme.text}}
         .label{font-family:${FONT};font-size:12px;fill:${theme.secondary}}
-        .mega{font-family:${FONT};font-size:44px;font-weight:600;letter-spacing:-0.04em;fill:${theme.text}}
-        .metric{font-family:${FONT};font-size:20px;font-weight:600;letter-spacing:-0.03em;fill:${theme.text}}
-        .unit{font-family:${FONT};font-size:13px;fill:${theme.secondary}}
+        .mega{font-family:${FONT};font-size:40px;font-weight:600;letter-spacing:-0.04em;fill:${theme.text}}
+        .metric{font-family:${FONT};font-size:18px;font-weight:600;letter-spacing:-0.03em;fill:${theme.text}}
+        .unit{font-family:${FONT};font-size:12px;fill:${theme.secondary}}
+        .dow{font-family:${FONT};font-size:10px;fill:${theme.tertiary}}
         .index{font-family:${FONT};font-size:13px;font-weight:600;fill:${theme.accent}}
         .focus{font-family:${FONT};font-size:15px;letter-spacing:-0.01em;fill:${theme.text}}
       ]]>
     </style>
   </defs>
-  <rect width="920" height="290" rx="18" fill="${theme.canvas}"/>
-  <rect x="12" y="12" width="896" height="266" rx="14" fill="${theme.surface}"/>
+  <rect width="920" height="336" rx="18" fill="${theme.canvas}"/>
+  <rect x="12" y="12" width="896" height="312" rx="14" fill="${theme.surface}"/>
 
   ${strokeIcon('flame', 36, 34, 16, theme.accent)}
   <text x="58" y="48" class="kicker">Activity</text>
-  <text x="36" y="84" class="pace">${escapeXml(pace.label)}</text>
+  <text x="36" y="82" class="pace">${escapeXml(pace.label)}</text>
 
-  <text x="36" y="148" class="mega">${formatCount(commitValue)}</text>
-  <text x="36" y="172" class="label">Contributions in the last year</text>
+  <text x="36" y="132" class="mega">${formatCount(commitValue)}</text>
+  <text x="36" y="152" class="label">Contributions in the last year</text>
 
-  ${strokeIcon('calendar', 36, 190, 14, theme.secondary)}
-  <text x="54" y="202" class="label">Recent intensity</text>
-  <text x="316" y="202" class="label" text-anchor="end">${intensityPct}%</text>
-  <rect x="36" y="214" width="280" height="6" rx="3" fill="${theme.empty}"/>
-  <rect x="36" y="214" width="${barWidth}" height="6" rx="3" fill="${theme.accent}"/>
+  <text x="36" y="182" class="label">Strongest month</text>
+  <text x="36" y="202" class="metric">${formatMonth(strongestMonthKey)}</text>
+  <text x="188" y="182" class="label">Best day</text>
+  <text x="188" y="202" class="metric">${formatDay(bestDayDate)}</text>
 
-  <text x="36" y="252" class="metric">${recentFilled.length}</text>
-  <text x="68" y="252" class="unit">active days, last 28</text>
-  ${strokeIcon('check', 206, 238, 16, theme.accent)}
-  <text x="226" y="252" class="metric">${streak}</text>
-  <text x="254" y="252" class="unit">day streak</text>
+  ${strokeIcon('calendar', 36, 218, 14, theme.secondary)}
+  <text x="54" y="230" class="label">Weekday rhythm</text>
+  ${weekdayBars}
 
-  <line x1="352" y1="36" x2="352" y2="254" stroke="${theme.hairline}" stroke-width="1"/>
+  <line x1="352" y1="36" x2="352" y2="312" stroke="${theme.hairline}" stroke-width="1"/>
 
   ${strokeIcon('layers', 392, 34, 16, theme.accent)}
   <text x="414" y="48" class="kicker">Current focus</text>
   ${focusItems}
+
+  <text x="392" y="292" class="metric">${recentFilled.length}</text>
+  <text x="424" y="292" class="unit">active days, last 28</text>
+  ${strokeIcon('check', 548, 278, 16, theme.accent)}
+  <text x="570" y="292" class="metric">${streak}</text>
+  <text x="598" y="292" class="unit">day streak</text>
 </svg>`
 }
 
@@ -382,5 +384,5 @@ console.log(
 )
 console.log(`Also wrote ${contribGraphDarkOut}`)
 console.log(
-  `Wrote ${tuningPanelOut} (${commitValue} contributions, ${recentFilled.length} recent days)`,
+  `Wrote ${tuningPanelOut} (${commitValue} contributions, ${recentFilled.length} recent days, best month ${formatMonth(strongestMonthKey)}, best day ${formatDay(bestDayDate)})`,
 )

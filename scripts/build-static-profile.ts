@@ -128,7 +128,7 @@ function flowChip(
   accent = false,
 ): string {
   return `<rect x="${x}" y="262" width="${width}" height="36" rx="10" fill="${theme.chip}" stroke="${accent ? theme.accent : theme.hairline}"/>
-  <use href="#${iconId}" xlink:href="#${iconId}" x="${x + 10}" y="${269}" width="18" height="18" fill="${iconId === 'i-next' ? theme.text : iconFill(iconId)}"/>
+  <use href="#${iconId}" xlink:href="#${iconId}" x="${x + 10}" y="${271}" width="18" height="18" fill="${iconId === 'i-next' ? theme.text : iconFill(iconId)}"/>
   <text x="${x + 34}" y="285" class="chip">${label}</text>`
 }
 
@@ -254,7 +254,7 @@ function techSvg(theme: Theme): string {
 }
 
 function contactIntroSvg(theme: Theme): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 132" role="img" aria-label="Contact Peter Dinis">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 108" role="img" aria-label="Contact Peter Dinis">
   <defs>
     <style><![CDATA[
       .kicker{font-family:${FONT};font-size:13px;font-weight:600;letter-spacing:-0.01em;fill:${theme.accent}}
@@ -262,29 +262,31 @@ function contactIntroSvg(theme: Theme): string {
       .body{font-family:${FONT};font-size:15px;fill:${theme.secondary}}
     ]]></style>
   </defs>
-  <rect width="920" height="132" rx="18" fill="${theme.canvas}"/>
-  <rect x="12" y="12" width="896" height="108" rx="14" fill="${theme.surface}"/>
-  <text x="36" y="46" class="kicker">Contact</text>
-  <text x="36" y="82" class="title">Get in touch.</text>
-  <text x="36" y="108" class="body">Portfolio, GitHub, email, and LinkedIn each open directly.</text>
+  <rect width="920" height="108" rx="18" fill="${theme.canvas}"/>
+  <rect x="12" y="12" width="896" height="84" rx="14" fill="${theme.surface}"/>
+  <text x="36" y="42" class="kicker">Contact</text>
+  <text x="36" y="74" class="title">Get in touch.</text>
+  <text x="884" y="74" class="body" text-anchor="end">Pick a channel below.</text>
 </svg>`
 }
 
 function actionCard(theme: Theme, label: string, value: string, icon: string): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 108" role="img" aria-label="${label}: ${value}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 96" role="img" aria-label="${label}: ${value}">
   <defs>
     <style><![CDATA[
       .label{font-family:${FONT};font-size:12px;fill:${theme.tertiary}}
-      .value{font-family:${FONT};font-size:16px;letter-spacing:-0.015em;fill:${theme.accent}}
+      .value{font-family:${FONT};font-size:17px;font-weight:500;letter-spacing:-0.02em;fill:${theme.text}}
+      .open{font-family:${FONT};font-size:13px;font-weight:600;letter-spacing:-0.01em;fill:${theme.accent}}
     ]]></style>
   </defs>
-  <rect width="448" height="108" rx="16" fill="${theme.canvas}"/>
-  <rect x="6" y="6" width="436" height="96" rx="12" fill="${theme.surface}"/>
-  <rect x="20" y="22" width="36" height="36" rx="10" fill="${theme.inset}"/>
+  <rect width="448" height="96" rx="16" fill="${theme.surface}"/>
+  <rect x="0.5" y="0.5" width="447" height="95" rx="15.5" fill="none" stroke="${theme.hairline}"/>
+  <rect x="16" y="20" width="56" height="56" rx="14" fill="${theme.inset}"/>
   ${icon}
-  <text x="68" y="42" class="label">${label}</text>
-  <text x="68" y="66" class="value">${value}</text>
-  <path d="M416 48.5 424 54l-8 5.5" fill="none" stroke="${theme.tertiary}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88" y="41" class="label">${label}</text>
+  <text x="88" y="65" class="value">${value}</text>
+  <text x="392" y="53" class="open" text-anchor="end">Open</text>
+  <path d="M408 42.5 416 48l-8 5.5" fill="none" stroke="${theme.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`
 }
 
@@ -293,7 +295,7 @@ function contactPortfolioSvg(theme: Theme): string {
     theme,
     'Portfolio',
     'View selected work',
-    strokeIcon('globe', 28, 30, 20, theme.accent),
+    strokeIcon('globe', 32, 36, 24, theme.accent),
   )
 }
 
@@ -302,16 +304,16 @@ function contactEmailSvg(theme: Theme): string {
     theme,
     'Email',
     'peterdinis611@gmail.com',
-    strokeIcon('mail', 28, 30, 20, theme.accent),
+    strokeIcon('mail', 32, 36, 24, theme.accent),
   )
 }
 
 function contactGithubSvg(theme: Theme): string {
-  return actionCard(theme, 'GitHub', 'peterdinis611', githubIcon(28, 30, 20, theme.accent))
+  return actionCard(theme, 'GitHub', 'peterdinis611', githubIcon(32, 36, 24, theme.accent))
 }
 
 function contactLinkedinSvg(theme: Theme): string {
-  return actionCard(theme, 'LinkedIn', 'peter-dinis', linkedinIcon(28, 30, 20, theme.accent))
+  return actionCard(theme, 'LinkedIn', 'peter-dinis', linkedinIcon(32, 36, 24, theme.accent))
 }
 
 for (const theme of [LIGHT, DARK]) {
